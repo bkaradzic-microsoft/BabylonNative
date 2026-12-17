@@ -217,6 +217,11 @@ jobs:
           restore-keys: |
             gradle-android-Linux-
 
+      # Install the NDK before Gradle, which would otherwise download it without retrying. The
+      # script is run from the checkout before the base commit is checked out.
+      - name: Install Android NDK
+        run: bash .github/scripts/install-android-sdk-packages.sh "ndk;$NDK_VERSION"
+
       # The APK contains the stripped library that ships. Keep an unstripped copy from CMake only
       # for attributing changes to symbols with llvm-nm.
       - name: Build base and head

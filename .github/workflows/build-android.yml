@@ -81,6 +81,10 @@ jobs:
           restore-keys: |
             gradle-android-${{ runner.os }}-
 
+      # Install the NDK before Gradle, which would otherwise download it without retrying.
+      - name: Install Android NDK
+        run: bash .github/scripts/install-android-sdk-packages.sh "ndk;${{ env.NDK_VERSION }}"
+
       - name: Build Playground ${{ inputs.js-engine }}
         if: ${{ !inputs.nativewebgpu }}
         working-directory: Apps/Playground/Android

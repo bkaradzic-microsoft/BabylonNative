@@ -23,6 +23,12 @@ after the key changes, an evicted cache, or dependencies missing from a fallback
 download from Maven. The JavaScript engines share one cache, keyed on the Playground and
 JsRuntimeHost test Gradle files and Gradle wrapper properties; the NativeWebGPU job only
 restores it.
+The Android jobs, the Android binary-size job and the Android unit-test producer and emulator
+install their SDK packages (NDK, SDK CMake, emulator and system image) with
+`.github/scripts/install-android-sdk-packages.sh` before Gradle runs. Google's servers
+sometimes return a truncated archive, and neither `sdkmanager` nor Gradle retries the download,
+so the script retries up to three times and checks that each package's `source.properties`
+exists.
 
 `.github/workflows/binary-size.yml` reports how a PR changes three Playground binaries:
 the Win32 x64 D3D11 (Chakra) `RelWithDebInfo` executable, the Android arm64-v8a
